@@ -1,0 +1,5 @@
+#!/bin/bash
+
+parsetemplate --output /task/runfile /course/runfile
+chmod +x /task/runfile
+bash /task/runfile

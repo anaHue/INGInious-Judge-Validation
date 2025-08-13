@@ -1,0 +1,15 @@
+#!/bin/bash
+parsetemplate --output /task/student_code.py /course/student_code.py
+output=$(python3 /task/Test.py 2> stderr.log)
+
+if [ "$(tail -n 1 stderr.log)" = "" ]; then
+    feedback-result success
+	feedback-msg -em "Your code is saved for future grading"
+elif [ "$(tail -n 1 stderr.log)" != "OK" ]; then
+    error=$(cat stderr.log)
+    feedback-result failed
+    feedback-msg -em "$error"
+else
+    feedback-result success
+	feedback-msg -em "Your code is correct"
+fi
